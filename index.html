@@ -41,7 +41,6 @@
       padding: 16px;
     }
 
-    /* Header */
     .header {
       display: flex;
       justify-content: space-between;
@@ -100,7 +99,6 @@
       display: block;
     }
 
-    /* Card */
     .card {
       background: var(--card);
       border-radius: var(--radius);
@@ -137,7 +135,6 @@
       font-weight: 600;
     }
 
-    /* Buttons */
     .btn {
       border: none;
       border-radius: 12px;
@@ -178,7 +175,6 @@
       margin-top: 10px;
     }
 
-    /* Inputs */
     input[type="text"],
     input[type="number"],
     input[type="time"],
@@ -204,7 +200,6 @@
       min-height: 64px;
     }
 
-    /* Mood */
     .mood-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -242,7 +237,6 @@
       font-weight: 700;
     }
 
-    /* Progress Bar */
     .progress-wrap {
       background: var(--pink-soft);
       border-radius: 999px;
@@ -274,7 +268,6 @@
       text-decoration: underline dotted var(--pink-dark);
     }
 
-    /* Schedule */
     .schedule-add {
       display: grid;
       grid-template-columns: 98px 1fr auto;
@@ -336,7 +329,6 @@
       background: var(--pink-soft);
     }
 
-    /* Chips */
     .chips {
       display: flex;
       flex-wrap: wrap;
@@ -361,7 +353,6 @@
       font-weight: 600;
     }
 
-    /* Meals */
     .meal-row {
       display: grid;
       grid-template-columns: 44px 1fr 78px;
@@ -372,7 +363,6 @@
       font-weight: 600;
     }
 
-    /* Switch */
     .switch-row {
       display: flex;
       justify-content: space-between;
@@ -382,7 +372,6 @@
       font-weight: 600;
     }
 
-    /* Maru Corner */
     .maru-corner {
       display: flex;
       gap: 12px;
@@ -407,7 +396,6 @@
       padding: 6px;
     }
 
-    /* Stats */
     .stat-card {
       background: #FCF9FA;
       border: 1px solid var(--border);
@@ -433,7 +421,6 @@
       color: var(--text-muted);
     }
 
-    /* Bottom Nav */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -479,7 +466,6 @@
 </head>
 <body>
   <div class="app">
-    <!-- 頂部歡迎區 -->
     <div class="header">
       <div>
         <div class="header-date" id="todayDateText">載入中...</div>
@@ -493,9 +479,7 @@
 
     <input type="file" id="maruInput" accept="image/*" class="hidden" />
 
-    <!-- 分頁 1：今日打卡 -->
     <div id="tabToday">
-      <!-- 心情記錄 -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">💭 心情記錄</h2>
@@ -505,7 +489,6 @@
         <textarea id="moodNote" placeholder="寫下今天的心情小記吧..."></textarea>
       </div>
 
-      <!-- 步數追蹤 -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">👣 步數追蹤</h2>
@@ -524,7 +507,6 @@
         </div>
       </div>
 
-      <!-- 日程規劃 + Google 行事曆同步 -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">📅 日程規劃</h2>
@@ -552,7 +534,6 @@
         <div class="small-muted" id="syncStatus">點擊上方按鈕即可同步今日 Google 行事曆行程。</div>
       </div>
 
-      <!-- 雙容器喝水追蹤 -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">💧 喝水追蹤</h2>
@@ -575,7 +556,6 @@
         </div>
       </div>
 
-      <!-- 運動打卡 -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">🏃‍♀️ 運動打卡</h2>
@@ -592,7 +572,6 @@
         </div>
       </div>
 
-      <!-- 飲食與熱量 -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">🍽️ 飲食與熱量</h2>
@@ -618,9 +597,9 @@
           <input type="text" id="mealSnack" placeholder="飲料/點心" />
           <input type="number" id="calSnack" placeholder="kcal" />
         </div>
+        <div class="small-muted">支援關鍵字自動估算（可再手動微調 kcal）。</div>
       </div>
 
-      <!-- 閱讀計畫 -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">📖 閱讀計畫</h2>
@@ -638,7 +617,6 @@
         </div>
       </div>
 
-      <!-- Maru 的陪伴角落 -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">🐾 Maru 的陪伴角落</h2>
@@ -651,7 +629,6 @@
         </div>
       </div>
 
-      <!-- 資料備份 -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">☁️ 資料備份與還原</h2>
@@ -665,7 +642,6 @@
       </div>
     </div>
 
-    <!-- 分頁 2：心情與統計 -->
     <div id="tabStats" class="hidden">
       <div class="card">
         <div class="card-header">
@@ -676,7 +652,6 @@
     </div>
   </div>
 
-  <!-- 底部雙分頁導覽列 -->
   <div class="bottom-nav">
     <div class="nav-inner">
       <button class="nav-btn active" id="navToday" onclick="switchTab('today')">今日打卡</button>
@@ -700,6 +675,51 @@
     ];
 
     const DEFAULT_WORKOUT_TAGS = ["重訓", "飛輪", "跑步機", "皮拉提斯", "瑜珈", "伸展"];
+
+    const FOOD_CAL_MAP = [
+      { keys: ["傳統飯糰"], cal: 450 },
+      { keys: ["三角飯糰", "御飯糰"], cal: 200 },
+      { keys: ["飯糰"], cal: 250 },
+      { keys: ["711三明治", "7-11三明治", "超商三明治", "三明治"], cal: 300 },
+      { keys: ["晨光土司", "晨光吐司"], cal: 280 },
+      { keys: ["無糖鮮奶茶", "鮮奶茶"], cal: 120 },
+      { keys: ["微糖珍珠奶茶", "微糖珍奶"], cal: 420 },
+      { keys: ["珍珠奶茶", "珍奶"], cal: 550 },
+      { keys: ["手沖黑咖啡", "手沖咖啡", "手沖", "黑咖啡"], cal: 5 },
+      { keys: ["無糖拿鐵", "冰拿鐵", "熱拿鐵", "拿鐵"], cal: 150 },
+      { keys: ["水煮蛋"], cal: 75 },
+      { keys: ["萬歲牌堅果", "萬歲牌", "堅果"], cal: 100 },
+      { keys: ["蛋糕"], cal: 320 },
+      { keys: ["餅乾"], cal: 150 },
+      { keys: ["芒果"], cal: 180 },
+      { keys: ["蘋果"], cal: 130 },
+      { keys: ["櫻桃"], cal: 100 },
+      { keys: ["西瓜"], cal: 100 },
+      { keys: ["芭樂"], cal: 90 },
+      { keys: ["蛋餅"], cal: 300 },
+      { keys: ["地瓜"], cal: 150 },
+      { keys: ["便當"], cal: 700 },
+      { keys: ["無糖豆漿", "豆漿"], cal: 100 },
+      { keys: ["沙拉"], cal: 180 },
+      { keys: ["茶葉蛋"], cal: 75 },
+      { keys: ["香蕉"], cal: 90 }
+    ];
+
+    function estimateCalories(text) {
+      if (!text) return 0;
+      let remaining = text;
+      let total = 0;
+      FOOD_CAL_MAP.forEach(item => {
+        for (const key of item.keys) {
+          if (remaining.includes(key)) {
+            total += item.cal;
+            remaining = remaining.replaceAll(key, "");
+            break;
+          }
+        }
+      });
+      return total;
+    }
 
     function getTodayKey() {
       const d = new Date();
@@ -741,7 +761,7 @@
           moodNote: "",
           steps: 0,
           schedules: [],
-          waterLogs: [], // { ml, type }
+          waterLogs: [],
           workouts: [],
           workoutMinutes: "",
           workoutNote: "",
@@ -763,7 +783,6 @@
       saveJSON(SETTINGS_KEY, settings);
     }
 
-    // Maru 圖片
     function renderMaru() {
       const imgData = localStorage.getItem(MARU_KEY);
       const header = document.getElementById("maruHeader");
@@ -794,7 +813,6 @@
       reader.readAsDataURL(file);
     });
 
-    // 心情
     function renderMood() {
       const day = getDayData();
       const grid = document.getElementById("moodGrid");
@@ -815,7 +833,6 @@
       renderMood();
     }
 
-    // 步數
     function renderSteps() {
       const day = getDayData();
       const goal = Math.max(100, Number(settings.stepsGoal) || 8000);
@@ -848,7 +865,6 @@
       }
     };
 
-    // 日程
     function renderSchedules() {
       const day = getDayData();
       const list = document.getElementById("scheduleList");
@@ -952,7 +968,6 @@
       a.click();
     }
 
-    // 同步 Google 行事曆
     async function syncGoogleCalendar() {
       const btn = document.getElementById("syncBtn");
       const status = document.getElementById("syncStatus");
@@ -988,7 +1003,6 @@
       }
     }
 
-    // 喝水
     function renderWater() {
       const day = getDayData();
       const total = day.waterLogs.reduce((sum, x) => sum + x.ml, 0);
@@ -1039,7 +1053,6 @@
       }
     };
 
-    // 運動
     function renderWorkouts() {
       const day = getDayData();
       const wrap = document.getElementById("workoutChips");
@@ -1075,7 +1088,6 @@
       renderWorkouts();
     }
 
-    // 飲食與閱讀
     function renderMealsAndReading() {
       const day = getDayData();
       const m = day.meals;
@@ -1106,7 +1118,6 @@
       document.getElementById("totalCalories").textContent = sum.toLocaleString();
     }
 
-    // 綁定輸入自動儲存
     function bindInputs() {
       document.getElementById("moodNote").addEventListener("input", e => { getDayData().moodNote = e.target.value; persist(); });
       document.getElementById("workoutMinutes").addEventListener("input", e => { getDayData().workoutMinutes = e.target.value; persist(); });
@@ -1115,11 +1126,22 @@
 
       ["Breakfast", "Lunch", "Dinner", "Snack"].forEach(k => {
         const lower = k.toLowerCase();
-        document.getElementById(`meal${k}`).addEventListener("input", e => {
-          getDayData().meals[lower] = e.target.value;
+        const mealEl = document.getElementById(`meal${k}`);
+        const calEl = document.getElementById(`cal${k}`);
+
+        mealEl.addEventListener("input", e => {
+          const val = e.target.value;
+          getDayData().meals[lower] = val;
+          const est = estimateCalories(val);
+          if (est > 0) {
+            calEl.value = est;
+            getDayData().meals[`cal${k}`] = String(est);
+            updateTotalCal();
+          }
           persist();
         });
-        document.getElementById(`cal${k}`).addEventListener("input", e => {
+
+        calEl.addEventListener("input", e => {
           getDayData().meals[`cal${k}`] = e.target.value;
           updateTotalCal();
           persist();
@@ -1137,7 +1159,6 @@
       });
     }
 
-    // 統計頁
     function renderStats() {
       const wrap = document.getElementById("statsList");
       const cards = [];
@@ -1172,7 +1193,6 @@
       wrap.innerHTML = cards.join("");
     }
 
-    // 分頁切換
     function switchTab(tab) {
       const isToday = tab === "today";
       document.getElementById("tabToday").classList.toggle("hidden", !isToday);
@@ -1182,7 +1202,6 @@
       if (!isToday) renderStats();
     }
 
-    // 備份 / 還原
     function exportBackup() {
       const payload = { allData, settings, maru: localStorage.getItem(MARU_KEY) || null };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
